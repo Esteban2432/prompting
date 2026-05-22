@@ -5,6 +5,7 @@ import morgan from 'morgan';
 
 import { healthRouter } from './routes/health.routes.js';
 import { clientsRouter } from './modules/clients/clients.routes.js';
+import { inventoryRouter } from './modules/inventory/inventory.routes.js';
 import { ordersRouter } from './modules/orders/orders.routes.js';
 import { productsRouter } from './modules/products/products.routes.js';
 
@@ -17,5 +18,6 @@ app.use(express.json());
 
 app.use('/health', healthRouter);
 app.use('/clients', clientsRouter);
+app.use('/inventory', inventoryRouter);
 app.use('/orders', ordersRouter);
 app.use('/products', productsRouter);
