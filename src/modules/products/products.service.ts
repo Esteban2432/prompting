@@ -1,5 +1,5 @@
 import type { CreateProductInput, Product } from './product.types.js';
-import { findAllProducts, saveProduct } from './products.repository.js';
+import { findAllProducts, findProductById, saveProduct } from './products.repository.js';
 
 export function listProducts(): Product[] {
   return findAllProducts();
@@ -16,4 +16,8 @@ export function createProduct(input: CreateProductInput): Product {
   };
 
   return saveProduct(product);
+}
+
+export function getProductById(id: string): Product | null {
+  return findProductById(id) ?? null;
 }
