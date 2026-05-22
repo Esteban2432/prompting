@@ -1,11 +1,11 @@
 import type { CreateProductInput, Product } from './product.types.js';
 import { findAllProducts, findProductById, saveProduct } from './products.repository.js';
 
-export function listProducts(): Product[] {
+export async function listProducts(): Promise<Product[]> {
   return findAllProducts();
 }
 
-export function createProduct(input: CreateProductInput): Product {
+export async function createProduct(input: CreateProductInput): Promise<Product> {
   const product: Product = {
     id: crypto.randomUUID(),
     name: input.name,
@@ -18,6 +18,6 @@ export function createProduct(input: CreateProductInput): Product {
   return saveProduct(product);
 }
 
-export function getProductById(id: string): Product | null {
-  return findProductById(id) ?? null;
+export async function getProductById(id: string): Promise<Product | null> {
+  return findProductById(id);
 }
